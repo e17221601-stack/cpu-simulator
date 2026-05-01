@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>محاكي CPU</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial;
+  background:#111;
+  color:white;
+}
+
+.card{
+  margin-top:50px;
+  padding:20px;
+  border-radius:10px;
+}
+
+.fetch{background:#3498db;}
+.decode{background:#f39c12;}
+.execute{background:#2ecc71;}
+
+button{
+  margin-top:20px;
+  padding:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🧠 محاكي المعالج CPU</h1>
+
+<div id="card" class="card fetch">
+  <h2 id="stage">Fetch</h2>
+  <p id="desc">جلب التعليمة من الذاكرة</p>
+</div>
+
+<button onclick="nextStep()">التالي</button>
+
+<script>
+let step = 0;
+
+function nextStep(){
+  step++;
+
+  let stage = document.getElementById("stage");
+  let desc = document.getElementById("desc");
+  let card = document.getElementById("card");
+
+  if(step==1){
+    stage.innerText="Decode";
+    desc.innerText="فك التعليمة داخل وحدة التحكم";
+    card.className="card decode";
+  }
+  else if(step==2){
+    stage.innerText="Execute";
+    desc.innerText="تنفيذ التعليمة داخل ALU";
+    card.className="card execute";
+  }
+  else{
+    step=0;
+    stage.innerText="Fetch";
+    desc.innerText="جلب التعليمة من الذاكرة";
+    card.className="card fetch";
+  }
+}
+</script>
+
+</body>
+</html>
